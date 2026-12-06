@@ -10,7 +10,7 @@ import (
 	_ "github.com/lib/pq"
 )
 
-var delete = "DELETE FROM inventory WHERE id = $1 RETURNING id, item_name, category, quantity, unit, location, expiration_date, restock_threshold, note;"
+var delete = "DELETE FROM caversham.inventory WHERE id = $1 RETURNING id, item_name, category, quantity, unit, location, expiration_date, restock_threshold, note;"
 
 func DeleteItem(connection *sql.DB, w http.ResponseWriter, r *http.Request, id string) {
 	fmt.Printf("Received %s request for %s\n", r.Method, r.URL.Path)
