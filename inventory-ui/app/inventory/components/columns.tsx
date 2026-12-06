@@ -3,6 +3,7 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import { toast } from "sonner";
 import { Item } from "../../../lib/types";
 
 import { ArrowUpDown, MoreHorizontal } from "lucide-react";
@@ -111,8 +112,13 @@ export const columns: ColumnDef<Item>[] = [
       };
 
       const handleDelete = () => {
-        deleteItem(row.original.id).then(() => {
-          fetchInventory();
+        deleteItem(row.original.id).then((deletedItem) => {
+          if (deletedItem) {
+            toast.success("Inventory item deleted successfully");
+            fetchInventory();
+          } else {
+            toast.error("Failed to delete item");
+          }
         });
       };
 
