@@ -2,6 +2,8 @@
 
 import { columns } from "./components/columns";
 import { DataTable } from "./components/data-table";
+import { LoadingState } from "./components/loading-state";
+import { ErrorState } from "./components/error-state";
 import { useEffect } from "react";
 import { useInventoryStore } from "../../lib/inventory-store";
 
@@ -12,12 +14,19 @@ export default function HomePage() {
     fetchInventory();
   }, [fetchInventory]);
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div className="text-red-500">{error}</div>;
+  // Only show the loading panel on the first load. Refetches after an add,
+  // edit or delete keep the table on screen instead of flashing it away.
+  const firstLoad = loading && items.length === 0;
 
   return (
     <div className="container mx-auto py-8">
-      <DataTable columns={columns} data={items} />
+      {error ? (
+        <ErrorState message={error} onRetry={fetchInventory} />
+      ) : firstLoad ? (
+        <LoadingState />
+      ) : (
+        <DataTable columns={columns} data={items} />
+      )}
     </div>
   );
 }

@@ -2,18 +2,15 @@ import { Item, CreateItem } from "./types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://caversham-inventory-api.onrender.com";
 
+// Throws on failure so the inventory store can show an error instead of
+// an empty table.
 export async function getInventory(): Promise<Item[]> {
-  try {
-    const response = await fetch(`${API_URL}/inventory`);
-    if (!response.ok) {
-      throw new Error("Failed to fetch inventory");
-    }
-    const data: Item[] = await response.json();
-    return data;
-  } catch (error) {
-    console.error("Error fetching data:", error);
-    return []; // Fallback to empty array
+  const response = await fetch(`${API_URL}/inventory`);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch inventory (HTTP ${response.status})`);
   }
+  const data: Item[] = await response.json();
+  return data;
 }
 
 export async function createItem(item: CreateItem): Promise<Item | null> {
